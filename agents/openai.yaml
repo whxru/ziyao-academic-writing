@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ziyao Academic Writing"
+  short_description: "Personal research paper writing taste"
+  default_prompt: "Use $ziyao-academic-writing to draft or revise a research paper section in my preferred style."
