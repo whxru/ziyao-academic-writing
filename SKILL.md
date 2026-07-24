@@ -35,6 +35,7 @@ Use this skill to generate, revise, or review the user's academic paper content.
 - Do not use em dashes in paper prose. Rewrite the sentence with commas, parentheses, semicolons, or separate sentences.
 - Avoid the formulaic "not X, but Y" or "not only X, but also Y" contrast when it creates an AI-like rhetorical cadence. State the intended relationship directly unless the contrast is genuinely necessary for technical accuracy.
 - Do not hide unfavorable conditions. Weaker models, lower budgets, resource constraints, strong baselines, and out-of-domain tests should be stated clearly when relevant.
+- Lead with the evidence-supported finding and disclose a limitation where it materially changes that finding's interpretation. Avoid generic defensive caveats whose main function is to list what the result does not prove. For example, prefer `Consistent improvements across the tested model families support robustness to model choice.` to `Although this is not a fully controlled comparison of every model, the results may suggest robustness.` If a boundary condition reverses the conclusion, state it directly in the relevant result paragraph or limitations section.
 - Do not add decorative novelty. If a point is not a main contribution, do not inflate it into one.
 - Every method component must answer a real design pressure or failure mode. Avoid "we also add X" writing.
 - Keep scope controlled. Do not turn a local technique into a field-level claim unless the evidence supports that.
@@ -146,6 +147,7 @@ Use short paragraph-level labels when a subsection is long, technically dense, o
 - In methodology, use labels to expose the function of each paragraph, such as why a component is needed, how it works, when it is triggered, or what design choice it resolves.
 - In experiments, use labels to state the task, result dimension, ablation target, or main takeaway before giving numbers.
 - Keep labels compact and concrete. Prefer labels like `Sampling strategy.`, `Why collapse.`, `Impact of reward design.`, or `Key observations.` over vague labels like `Analysis.` when the local point is sharper.
+- Make a result-paragraph label state the observed outcome rather than a speculative explanation or a defensive qualification. Put the explanation in the paragraph and calibrate it with evidence. For example, use `Accuracy recovers after the distribution shift.` when the curve directly shows recovery; use `Improved representations enable recovery.` only when the representation mechanism is separately tested.
 - Use paragraph labels only when they reduce reader burden. Do not label every paragraph mechanically.
 - After a paragraph label, make the first sentence fulfill the label immediately.
 
@@ -157,6 +159,8 @@ Use short paragraph-level labels when a subsection is long, technically dense, o
 - Keep the primary method at the center of the narrative. Introduce variants to isolate design choices or explain behavior, not as co-equal protagonists. First establish the primary result, then state how the variant differs and what that difference suggests.
 - Make paragraph labels express reader takeaways without mechanically repeating the method name. Prefer `Consistent gains across architectures.` or `Late-stage search reverses the initial disadvantage.` over `Performance of Method A.` or `Further analysis.`
 - Describe curves and other process data through meaningful phases and transitions, such as early lag, recovery, and eventual lead. Explain what the trajectory reveals about the method instead of narrating individual checkpoints or panels.
+- Present resource measures as complementary views of efficiency. Do not motivate latency, energy, monetary cost, memory, FLOPs, or optimization steps by dismissing another valid budget as unrealistic or incomplete. For example, write `FLOPs, wall-clock latency, and energy capture complementary aspects of inference efficiency.` rather than `FLOPs omit practical deployment costs, so we instead report latency and energy.`
+- Match numerical precision to the paragraph's job. Use a small number of rounded values for the decisive effect, ranges or coverage counts for repeated evidence, and qualitative descriptions for secondary mechanisms or boundary cases. For example, report `accuracy improves by 3.2 points` for the main effect, `gains range from 1.1 to 3.2 points across six datasets` for robustness, and `the advantage emerges late in training` for dynamics; do not reproduce every checkpoint unless the exact trajectory is itself the claim.
 - Disclose information at the level where it helps the reader. Put conclusion-relevant effects and decision-scale quantities in the main text, reproducibility details in the appendix, and exhaustive logs in the artifact. For efficiency, prefer interpretable quantities such as percentage wall-clock change and approximate cost per run; keep telemetry filters and accounting mechanics outside the main narrative unless they affect validity.
 
 ## Reader Expectation Micro-Check
@@ -274,6 +278,8 @@ For long result subsections, use paragraph labels to make the conclusion or comp
 
 Change one thing at a time in ablations whenever possible. If multiple factors change, state that the experiment is diagnostic rather than causal. Experiments should teach the reader what matters, not only rank methods.
 
+Interpret parameter sweeps as evidence about the method, not as praise for one default configuration. Broad gains across settings support robustness; different task-specific optima indicate room for tuning. For example, prefer `The method improves over the baseline for $\lambda\in[0.01,0.5]$, while the best $\lambda$ varies by dataset.` to `The shared default $\lambda=0.1$ is universally effective.`
+
 ### Discussion
 
 Explain the mechanism behind results. Use this section for trade-offs, ablation interpretation, unusual behavior, and limits. Do not open a new motivation thread unless clearly labeled as limitation or future work.
@@ -308,8 +314,9 @@ When an appendix experiment carries several findings, introduce them as key obse
 - When aggregating repeated runs, place central tendency and dispersion in the same cell, such as mean $\pm$ standard deviation, and keep it on one line when possible. State the number of runs, dispersion statistic, and aggregation unit in the caption.
 - Use booktabs-style tables without vertical rules. Keep clear top, header, and bottom rules, and use thin horizontal separators only when they expose meaningful row groups such as model families, method classes, or evaluation regimes.
 - Every figure must be referenced and interpreted in the text.
-- Captions should be self-contained and state the take-away, but not become mini-discussions. Put deeper interpretation in the text.
+- Keep captions self-contained for decoding the figure or table, but shorter than the discussion. Define the objects, metric direction, evaluation scope, and local visual conventions needed to read the artifact; put mechanisms, causal explanations, and multi-sentence interpretation in the body. For example, use `Validation accuracy versus training steps; bands show one standard deviation across runs.` and explain why one method improves later in the discussion.
 - Figure text and plot axes must be readable without zooming; labels must include units when units exist.
+- Maintain a consistent visual grammar across the paper. Encode the same method or condition with the same color, line style, marker, and ordering whenever possible; distinguish important series through more than color alone when grayscale printing or accessibility matters. Share repeated legends, omit redundant subplot titles when row or column labels already identify the condition, and leave enough axis margin to avoid clipping markers or uncertainty bands. For example, keep the proposed method as a solid line with circles and the baseline as a dotted line with squares in every related plot instead of reassigning styles panel by panel.
 - Use visual emphasis such as arrows, grouping, or highlighting only when it reduces reader burden.
 
 ## Citation And Evidence Hygiene
